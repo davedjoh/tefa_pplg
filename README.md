@@ -1,139 +1,108 @@
-# Sistem Peminjaman Peralatan Lab TEFA PPLG
+# 📦 Manajemen Peminjaman Peralatan Lab (TEFA PPLG)
 
-Aplikasi web pengelolaan peminjaman peralatan Lab TEFA PPLG berbasis Laravel 12.
+[![Laravel](https://img.shields.io/badge/Laravel-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)](https://laravel.com)
+[![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white)](https://php.net)
+[![MySQL](https://img.shields.io/badge/MySQL-00000F?style=for-the-badge&logo=mysql&logoColor=white)](https://www.mysql.com/)
 
-## Fitur
+Aplikasi web modern dan minimalis untuk mengelola peminjaman peralatan laboratorium. Dibangun dengan framework **Laravel**, sistem ini membedakan hak akses antara **Admin** dan **User (Siswa)** untuk memastikan manajemen inventaris yang aman dan tertata.
 
-### Fitur Wajib ✅
-- **CRUD Pengguna** — Tambah, tampil, ubah, hapus data pengguna
-- **CRUD Peralatan** — Tambah, tampil, ubah, hapus data peralatan
-- **CRUD Peminjaman** — Tambah, tampil, ubah, hapus data peminjaman
+---
 
-### Fitur Bonus ✅
-- **Login & Logout** (+10)
-- **Multi Role Admin/User** (+10)
-- **Dashboard Statistik** (+10)
-- **Upload Foto Peralatan** (+10)
-- **Pencarian Data** (+10)
-- **Filter Data** (+10)
+## ✨ Fitur Utama
 
-## Teknologi
+### 👑 Admin
+*   **Dashboard Statistik:** Memantau total pengguna, peralatan, jumlah peminjaman aktif, dan peringatan stok menipis.
+*   **Manajemen Pengguna (Siswa):** CRUD data siswa. Setiap siswa yang didaftarkan akan otomatis dibuatkan akun login.
+*   **Manajemen Peralatan:** Mengelola daftar alat, kategori, dan stok.
+*   **Manajemen Peminjaman:** Melihat semua riwayat peminjaman, memvalidasi peminjaman, serta menandai alat yang sudah dikembalikan (otomatis memulihkan stok).
 
-- **Laravel 12**
-- **MySQL**
-- **Tailwind CSS** (via CDN)
-- **Font Awesome 6**
-- **Eloquent ORM**
-- **Migration & Seeder**
+### 🎓 User (Siswa)
+*   **Dashboard Pribadi:** Memantau status peminjaman milik sendiri.
+*   **Pengajuan Pinjaman:** Dapat meminjam alat secara langsung selama stok tersedia. Form peminjaman diamankan agar tidak bisa memalsukan identitas.
+*   **Riwayat Peminjaman:** Hanya bisa melihat riwayat peminjaman miliknya sendiri.
 
-## Cara Instalasi
+---
 
-### 1. Clone / Salin project
-```bash
-# Salin folder project ke htdocs/xampp/www
-```
+## 🎨 Desain Antarmuka
 
-### 2. Install dependencies
-```bash
-composer install
-```
+Aplikasi ini menggunakan sistem desain custom Vanilla CSS dengan warna berpalet hangat (Coral & Cream) yang memberikan nuansa bersih, modern, dan tidak terlihat kaku layaknya template standar.
+*   **Warna Utama:** `#ff6b4a`, `#c65d3a`
+*   **Warna Latar:** `#f3e6d6`, `#ffffff`
+*   **Aksen Text:** `#7a6c5d`, `#2f2a24`
 
-### 3. Copy file .env
-```bash
-cp .env.example .env
-php artisan key:generate
-```
+---
 
-### 4. Konfigurasi database
-Edit file `.env`:
-```
-DB_DATABASE=tefa_pplg
-DB_USERNAME=root
-DB_PASSWORD=
-```
+## 🚀 Panduan Instalasi
 
-### 5. Buat database
-Buka phpMyAdmin, buat database baru bernama `tefa_pplg`
+Ikuti langkah-langkah di bawah ini untuk menjalankan project ini di komputer lokal Anda.
 
-### 6. Jalankan migration & seeder
-```bash
-php artisan migrate
-php artisan db:seed
-```
+### Prasyarat
+*   [PHP](https://www.php.net/) (minimal versi 8.1)
+*   [Composer](https://getcomposer.org/)
+*   [Node.js & npm](https://nodejs.org/)
+*   Database Server (MySQL / MariaDB via XAMPP, Laragon, dll)
 
-### 7. Buat symlink storage (untuk upload foto)
-```bash
-php artisan storage:link
-```
+### Langkah Instalasi
 
-### 8. Jalankan aplikasi
-```bash
-php artisan serve
-```
-Buka browser: http://localhost:8000
+1.  **Clone Repositori**
+    ```bash
+    git clone https://github.com/username-anda/tefa-pplg.git
+    cd tefa-pplg
+    ```
 
-## Akun Login
+2.  **Install Dependensi PHP**
+    ```bash
+    composer install
+    ```
 
-| Role  | Email                | Password |
-|-------|----------------------|----------|
-| Admin | admin@tefa.sch.id    | admin123 |
-| User  | user@tefa.sch.id     | user123  |
+3.  **Siapkan Environment Variable**
+    Salin file `.env.example` menjadi `.env`:
+    ```bash
+    cp .env.example .env
+    ```
+    Buka file `.env` dan atur koneksi database Anda:
+    ```env
+    DB_CONNECTION=mysql
+    DB_HOST=127.0.0.1
+    DB_PORT=3306
+    DB_DATABASE=tefa_pplg
+    DB_USERNAME=root
+    DB_PASSWORD=
+    ```
 
-## Struktur Database
+4.  **Generate Application Key**
+    ```bash
+    php artisan key:generate
+    ```
 
-### Tabel `users`
-| Kolom      | Tipe         | Keterangan          |
-|------------|--------------|---------------------|
-| id         | bigint       | Primary key         |
-| name       | varchar      | Nama user           |
-| email      | varchar      | Email (unique)      |
-| password   | varchar      | Password (hashed)   |
-| role       | enum         | admin / user        |
+5.  **Migrasi & Seeding Database**
+    Jalankan perintah ini untuk membuat struktur tabel dan mengisi data awal (dummy data):
+    ```bash
+    php artisan migrate:fresh --seed
+    ```
 
-### Tabel `pengguna`
-| Kolom      | Tipe         | Keterangan          |
-|------------|--------------|---------------------|
-| id         | bigint       | Primary key         |
-| nama       | varchar      | Nama lengkap        |
-| kelas      | varchar      | Kelas               |
-| jurusan    | varchar      | Jurusan             |
-| no_hp      | varchar      | Nomor HP (optional) |
+6.  **Jalankan Server Lokal**
+    ```bash
+    php artisan serve
+    ```
+    Aplikasi kini dapat diakses melalui browser di `http://localhost:8000`.
 
-### Tabel `peralatan`
-| Kolom           | Tipe    | Keterangan          |
-|-----------------|---------|---------------------|
-| id              | bigint  | Primary key         |
-| nama_peralatan  | varchar | Nama peralatan      |
-| kategori        | varchar | Kategori            |
-| jumlah_stok     | integer | Jumlah stok         |
-| kondisi         | enum    | Baik/Rusak Ringan/Rusak Berat |
-| foto            | varchar | Nama file foto      |
+---
 
-### Tabel `peminjaman`
-| Kolom           | Tipe    | Keterangan          |
-|-----------------|---------|---------------------|
-| id              | bigint  | Primary key         |
-| pengguna_id     | bigint  | FK ke pengguna      |
-| peralatan_id    | bigint  | FK ke peralatan     |
-| tanggal_pinjam  | date    | Tanggal peminjaman  |
-| tanggal_kembali | date    | Tanggal pengembalian|
-| jumlah_pinjam   | integer | Jumlah dipinjam     |
-| status          | enum    | Dipinjam/Dikembalikan |
+## 🔐 Kredensial Login (Default Seed)
 
-## Relasi
-- `pengguna` hasMany `peminjaman`
-- `peralatan` hasMany `peminjaman`
-- `peminjaman` belongsTo `pengguna`
-- `peminjaman` belongsTo `peralatan`
+Gunakan akun berikut untuk mencoba fitur aplikasi setelah proses instalasi dan seeding:
 
-## Data Awal (Seeder)
+**Login Sebagai Admin:**
+*   **Email:** `admin@tefa.sch.id`
+*   **Password:** `admin123`
 
-**Pengguna:**
-- Ahmad Fauzan — XI PPLG 1
-- Rizky Pratama — XI PPLG 2
-- Dinda Putri — XI PPLG 1
+**Login Sebagai User (Siswa):**
+*   **Email:** `user@tefa.sch.id`
+*   **Password:** `user123`
 
-**Peralatan:**
-- Laptop Asus — Laptop — Stok 10
-- Mouse Logitech — Aksesoris — Stok 15
-- Keyboard Mechanical — Aksesoris — Stok 8
+---
+
+## 📝 Lisensi
+
+Proyek ini bersifat open-source dan tersedia di bawah Lisensi [MIT](https://opensource.org/licenses/MIT).
